@@ -1,3 +1,6 @@
+flatpak-spawn --host bash -c "
+  cd /home/zak/Shokofin
+  cat << 'EOF' > .github/workflows/release.yml
 name: Build and Release Plugin
 
 on:
@@ -8,6 +11,8 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -18,16 +23,18 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Publish Plugin (.NET 10)
-        run: dotnet publish -c Release -f net10.0 Shokofin/Shokofin.csproj
+        run: dotnet publish Shokofin/Shokofin.csproj -c Release -f net10.0 -o ./publish-output
 
       - name: Package Zip
         run: |
-          cd Shokofin/bin/Release/net10.0/publish
-          zip -r ../../../../shokofin.zip *
+          cd publish-output
+          zip -r ../shokofin.zip .
 
       - name: Create GitHub Release & Upload Asset
         uses: softprops/action-gh-release@v2
         with:
           files: shokofin.zip
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+EOF
+"
