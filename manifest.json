@@ -12,7 +12,7 @@
             "version": "6.1.0",
             "targetAbi": "10.10.0.0",
             "sourceUrl": "https://github.com/ariecos/Shokofin-Custom/releases/download/v6.1.0/shokofin.zip",
-            "checksum": "4F42D8E1D538208D8BE551A15C93A278",
+            "checksum": "AA11C3E0DAC9B7BFF62AD13CD88BD45B",
             "changelog": "Added UserTags property and built for .NET 10."
         }
     ]
