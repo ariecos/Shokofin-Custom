@@ -1,6 +1,3 @@
-flatpak-spawn --host bash -c "
-  cd /home/zak/Shokofin
-  cat << 'EOF' > .github/workflows/release.yml
 name: Build and Release Plugin
 
 on:
@@ -35,6 +32,4 @@ jobs:
         with:
           files: shokofin.zip
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-EOF
-"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
