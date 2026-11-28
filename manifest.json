@@ -2,12 +2,18 @@
     {
         "guid": "5216ccbf-d24a-4eb3-8a7e-7da4230b7052",
         "name": "Shoko",
-        "overview": "Stub. manifest.",
-        "description": "Stub. manifest. Use a manifest from the metadata branch instead or learn more about how to set up the plugin at our docs site; https://docs.shokoanime.com/jellyfin/installing-shokofin",
-        "owner": "ShokoAnime",
+        "overview": "Shokofin custom build with UserTags support.",
+        "description": "Custom Shokofin plugin build for Jellyfin including UserTags property.",
+        "owner": "ariecos",
         "category": "Anime",
         "imageUrl": "https://raw.githubusercontent.com/ShokoAnime/Shokofin/metadata/banner.png",
         "versions": [
+            {
+                "version": "6.1.0",
+                "targetAbi": "10.10.0.0",
+                "sourceUrl": "https://github.com/ariecos/Shokofin-Custom/releases/download/v6.1.0/shokofin.zip",
+                "changelog": "Added UserTags property and built for .NET 10."
+            }
         ]
     }
 ]
